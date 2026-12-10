@@ -1,0 +1,46 @@
+# Gopher Glide (gg)
+
+> Open-source HTTP traffic and regression simulator for any backend. Reuse your existing `.http` REST Client files with zero scripting, let the built-in autopilot find your API's capacity ceiling, catch payload and schema drift in CI, and drive load tests from your terminal, JetBrains/VS Code IDE, or an AI agent via MCP/ACP.
+
+## Quick Facts
+
+- **Website:** https://gopherglide.dev
+- **Repository:** https://github.com/shyam-s00/gopher-glide
+- **License:** MIT
+- **Install (Homebrew):** `brew install shyam-s00/tap/gg`
+- **Install (Docker):** `docker pull ghcr.io/shyam-s00/gopher-glide:latest`
+- **Install (IDE):** [JetBrains Marketplace](https://plugins.jetbrains.com/plugin/30983-gopher-glide), [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=gopherglide.gg-plugin), [Open VSX](https://open-vsx.org/extension/gopherglide/gg-plugin)
+- **Supported Backends:** Any HTTP API (Node.js, Python, Java, Kotlin, .NET, Ruby, PHP, Rust, Elixir, Go). Nothing to install in your app.
+
+## Core Capabilities
+
+- **Zero-Scripting `.http` Execution:** Point `gg` at existing IDE `.http` files instead of rewriting tests in JavaScript (k6) or Python (Locust).
+- **Built-in Autopilot (`--autopilot`):** Deterministic Go controller (`find-ceiling` and `slo-guard`) that steps load up, judges health on fresh windows, backs off on p99/error breaches, confirms the sustainable ceiling, and writes self-contained HTML or Markdown Mission Reports.
+- **MCP Server & ACP Agent (`gg mcp`, `gg autopilot`):** Exposes 11 MCP tools (`validate_http_file`, `run_journey_dry_run`, `generate_config`, `start_simulation`, `get_live_telemetry`, `steer_traffic`, `stop_simulation`, `snap_list`, `snap_capture`, `snap_diff`, `snap_assert`) with hard safety caps (`--max-rps`, `--max-duration`, `--allow-host`). `gg mcp init` configures Claude Code, Cursor, VS Code Copilot, and JetBrains in one command.
+- **Live Control Protocol (LCP):** Interactive ~24 FPS TUI and versioned NDJSON stdin control for live RPS nudges, pinned rates, timeline markers, and clean stops from IDE plugins or scripts.
+- **Behavioral Snapshots (`gg snap`):** Real-time JSON schema inference, semantic diffing, Array Bloat Detection (`--max-array-bloat`), and CI/CD regression assertions (`gg snap assert`).
+- **Performance:** Lock-free pure-Go Hive Actor Model pushing 30,000+ RPS at 0 allocs/op on the hot path (~40% less RAM than k6 at 30k RPS target load).
+
+## Documentation
+
+- [Getting Started](https://gopherglide.dev/getting-started/): Install `gg` and run your first simulation in 30 seconds.
+- [Works With Any Backend](https://gopherglide.dev/any-backend/): Using `gg` with Node.js, Python, Java, .NET, Rails, PHP, Rust, Elixir, and Go.
+- [Autopilot](https://gopherglide.dev/autopilot/): Built-in `find-ceiling` and `slo-guard` controllers, Mission Reports, and `gg autopilot` / ACP agents.
+- [AI Agents (MCP)](https://gopherglide.dev/mcp/): Connecting Claude Code, Cursor, VS Code Copilot, and JetBrains AI to `gg mcp`.
+- [MCP Tool Reference](https://gopherglide.dev/mcp-tools/): Schemas and examples for all 11 MCP tools, resources, and prompts.
+- [IDE Plugins](https://gopherglide.dev/plugin/): Native JetBrains and VS Code run dashboards, live steering, and Snap diff explorers.
+- [Snapshots (gg snap)](https://gopherglide.dev/snap/): Schema inference, semantic diffing, Array Bloat Detection, and Mission Reports.
+- [Driving a Run Live](https://gopherglide.dev/live-control/): Live rate steering, markers, and clean stop workflows.
+- [Live Control Protocol](https://gopherglide.dev/control-protocol/): Versioned NDJSON stdin control protocol reference.
+- [Load Profiles](https://gopherglide.dev/profiles/): Built-in traffic shapes (smoke, load, stress, soak, spike, flash-sale, and more).
+- [CI & Containers](https://gopherglide.dev/ci/): Headless JSON reporting, Docker usage, and PR regression gates.
+- [Configuration](https://gopherglide.dev/configuration/): `.gg.yaml` schema reference.
+- [CLI Reference](https://gopherglide.dev/cli-reference/): Full CLI flags and headless heartbeat payload reference.
+- [Benchmarks](https://gopherglide.dev/benchmarks/): 30,000 RPS comparison against k6.
+- [The TUI](https://gopherglide.dev/tui/): Interactive Chaos TUI keyboard controls.
+
+## Guides & Comparisons
+
+- [How to Load Test .http Files](https://gopherglide.dev/guides/load-test-http-files/): Turn existing VS Code REST Client and JetBrains HTTP Client `.http` files into load tests, ceiling checks, and CI regression gates.
+- [Open-Source MCP Server for API Load Testing](https://gopherglide.dev/guides/mcp-load-testing/): Free, local, MIT-licensed MCP server for Claude Code, Cursor, VS Code Copilot, and JetBrains with hard safety caps.
+- [Gopher Glide (gg) vs. Grafana k6](https://gopherglide.dev/compare/gg-vs-k6/): Benchmarked comparison of RAM, CPU, saturation goodput, workflow differences, and when to choose each.

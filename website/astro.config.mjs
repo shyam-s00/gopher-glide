@@ -98,9 +98,18 @@ export default defineConfig({
 					],
 				},
 				{
+					label: 'Guides & Comparisons',
+					items: [
+						{ label: 'Load Test .http Files', slug: 'guides/load-test-http-files' },
+						{ label: 'MCP Server for Load Testing', slug: 'guides/mcp-load-testing' },
+						{ label: 'Gopher Glide vs. k6', slug: 'compare/gg-vs-k6' },
+					],
+				},
+				{
 					label: 'Reference',
 					collapsed: true,
 					items: [
+						{ label: 'Benchmarks', slug: 'benchmarks' },
 						{ label: 'CLI Reference', slug: 'cli-reference' },
 						{ label: 'MCP Tool Reference', slug: 'mcp-tools' },
 						{ label: 'Live Control Protocol', slug: 'control-protocol' },

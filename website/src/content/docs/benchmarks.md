@@ -65,7 +65,7 @@ Because `k6` scales concurrency by spinning up embedded JavaScript Virtual Machi
 
 While the previous section showed how efficient `gg` is under normal load, this benchmark tests what happens when the target server **fails**.
 
-Because `k6` operates as a traditional "Closed Model" load tester, it scales concurrency by blindly hammering the target server until it hits a wall. Gopher Glide operates as a true "Open Model" with mathematical **Adaptive Backpressure**, it natively protects the target server from catastrophic deadlocks.
+When an unthrottled `constant-arrival-rate` scenario in `k6` hits a server bottleneck, it keeps spawning virtual users up to `maxVUs` (10,000 in this test) until the target stalls. Gopher Glide pairs an open-model dispatcher with mathematical **Adaptive Backpressure**, natively protecting the target server from catastrophic deadlocks.
 
 In a saturation test pushing an impossible target of **30,000 RPS** (attempting ~900k total requests over 30 seconds), both engines correctly identified the physical limit of the target NGINX server (delivering exactly ~92,000 requests to the network before the server choked). However, the *outcomes* were vastly different:
 

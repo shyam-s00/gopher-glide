@@ -147,14 +147,15 @@ let idx = 0;
   .mission-cmd {
     font-family: var(--__sl-font-mono, monospace);
     font-size: 0.76rem;
+    line-height: 1.55;
     color: #f5f7ff;
     padding: 0.6rem 0.8rem;
     margin-bottom: 1rem;
     border-radius: 8px;
     background: #141521;
     border: 1px solid #363a4f;
-    overflow-x: auto;
-    white-space: nowrap;
+    white-space: pre-wrap;
+    word-break: break-word;
   }
   .dim { color: #6e738d; }
 
@@ -237,9 +238,9 @@ let idx = 0;
   }
 
   /* Raw terminal styles */
-  .cmd { white-space: pre-wrap; word-break: break-all; margin-bottom: 0.8rem; color: #f5f7ff; }
-  .log { display: flex; flex-direction: column; }
-  .line { white-space: pre; }
+  .cmd { white-space: pre-wrap; word-break: break-word; margin-bottom: 0.8rem; color: #f5f7ff; }
+  .log { display: flex; flex-direction: column; gap: 0.15rem; }
+  .line { white-space: pre-wrap; word-break: break-word; }
   .line.gap { margin: 0.1rem 0; }
   .line.ap { color: #8aadf4; }
   .line.bad { color: #ed8796; font-weight: 700; }

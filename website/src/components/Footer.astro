@@ -2,10 +2,12 @@
 import Default from '@astrojs/starlight/components/Footer.astro';
 import type { Props } from '@astrojs/starlight/props';
 import ImageViewer from './ImageViewer.astro';
-const isSplash = Astro.props.entry?.data?.template === 'splash';
+const isSplash =
+  Astro.locals.starlightRoute?.entry?.data?.template === 'splash' ||
+  Astro.props.entry?.data?.template === 'splash';
 ---
 
-<Default {...Astro.props} />
+{!isSplash && <Default {...Astro.props} />}
 <ImageViewer />
 
 <footer class:list={['site-footer', { 'full-width': isSplash }]}>
@@ -29,8 +31,15 @@ const isSplash = Astro.props.entry?.data?.template === 'splash';
         <a href="/cli-reference">CLI Reference</a>
       </div>
       <div class="footer-col">
-        <span class="footer-heading">Project</span>
+        <span class="footer-heading">Guides</span>
+        <a href="/guides/load-test-http-files">Load Test .http Files</a>
+        <a href="/guides/mcp-load-testing">MCP Load Testing</a>
+        <a href="/compare/gg-vs-k6">gg vs. k6</a>
+        <a href="/any-backend">Works With Any Backend</a>
         <a href="/benchmarks">Benchmarks</a>
+      </div>
+      <div class="footer-col">
+        <span class="footer-heading">Project</span>
         <a href="/plugin">IDE Plugins</a>
         <a href="https://github.com/shyam-s00/gopher-glide" target="_blank" rel="noopener noreferrer">GitHub</a>
         <a href="https://github.com/shyam-s00/gopher-glide/releases/latest" target="_blank" rel="noopener noreferrer">Releases</a>
@@ -72,7 +81,7 @@ const isSplash = Astro.props.entry?.data?.template === 'splash';
   }
   .footer-grid {
     display: grid;
-    grid-template-columns: 2fr 1fr 1fr;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
     gap: 2rem;
     padding-bottom: 2.5rem;
   }

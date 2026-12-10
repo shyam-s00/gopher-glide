@@ -30,7 +30,7 @@ import HiveBenchmark from '../../components/HiveBenchmark.astro';
     <p><strong>Stop guessing how much traffic your service can take.</strong> Run one command and <code>gg</code> ramps the load up step by step, judges every step on fresh data instead of run-long averages, and backs off the instant your latency or error limit breaks.</p>
     <ul class="feature-points">
       <li>Names what broke and at what rate, then <strong>confirms</strong> the rate it settled on before reporting.</li>
-      <li><code>--autopilot slo-guard</code> defends an SLO during a traffic profile and releases the clamp in steps.</li>
+      <li><code>{'--autopilot slo-guard'}</code> defends an SLO during a traffic profile and releases the clamp in steps.</li>
       <li>Deterministic Go, no LLM involved: <strong>free</strong>, and reacts in about a second.</li>
     </ul>
     <p><a class="feature-link" href="/autopilot">How the autopilot works &rarr;</a><a class="feature-link" href="/snap#mission-reports">Shareable reports &rarr;</a></p>
@@ -71,7 +71,7 @@ import HiveBenchmark from '../../components/HiveBenchmark.astro';
   <div slot="text">
     <p><strong>Know exactly why you broke production, not just when.</strong> Traditional tools tell you P99 latency spiked. Gopher-Glide's semantic diffing tells you it spiked because a developer accidentally injected a 2MB blob into the JSON payload.</p>
     <p>Select any two snapshots in the plugin's Snap Explorer to visually compare metric shifts, payload growth, and schema drift side-by-side. Pair it with <code>gg snap assert</code> to gate regressions in CI/CD, and <code>gg snap report</code> to export a Markdown or single-file HTML report.</p>
-    <p><strong>Array Bloat Detection.</strong> A missing pagination limit shouldn't take down your API in prod. Set <code>--max-array-bloat 30</code> and <code>gg</code> fails the build the moment an array field's average length balloons past your threshold, before it ships.</p>
+    <p><strong>Array Bloat Detection.</strong> A missing pagination limit shouldn't take down your API in prod. Set <code>{'--max-array-bloat 30'}</code> and <code>gg</code> fails the build the moment an array field's average length balloons past your threshold, before it ships.</p>
   </div>
   <div slot="visual">
     <CodeCompare filename="Gopher Glide: Snap Diff">
@@ -85,7 +85,7 @@ import HiveBenchmark from '../../components/HiveBenchmark.astro';
 <GlassFeatureRow eyebrow="Zero Scripting" title="Reuse the .http Files You Already Have" reverse={true}>
   <div slot="text">
     <p>Stop rewriting your API calls in JavaScript or Python just to run a load test. <strong>Point <code>gg</code> at your existing <code>.http</code> REST Client files and go.</strong></p>
-    <p>Chain requests into a stateful user journey instantly by exporting values with <code>@gg-export</code> (or IntelliJ script blocks) and referencing them natively as <code>\{\{token\}\}</code>.</p>
+    <p>Chain requests into a stateful user journey instantly by exporting values with <code># @gg-export</code> and referencing them natively as <code>{'{{token}}'}</code>.</p>
   </div>
   <div slot="visual">
     <CodeCompare filename="checkout.http">
@@ -96,11 +96,7 @@ import HiveBenchmark from '../../components/HiveBenchmark.astro';
 
       { "user": "tester", "pass": "secure" }
 
-      > {%
-          client.global.set(
-              "token", response.body.token
-          );
-      %}
+      # @gg-export token = jsonpath: $.token
 
       ### Fetch user profile using token
       GET http://api.example.com/profile

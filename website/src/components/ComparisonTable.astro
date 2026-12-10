@@ -80,6 +80,11 @@ const rows = [
       </tbody>
     </table>
   </div>
+  <p class="compare-more">
+    <a href="/compare/gg-vs-k6">Read the full Gopher Glide vs. k6 comparison &rarr;</a>
+    <span aria-hidden="true">&middot;</span>
+    <a href="/guides/load-test-http-files">How to load test .http files &rarr;</a>
+  </p>
 </div>
 
 <style>
@@ -134,5 +139,22 @@ const rows = [
   }
   td.cell-gg {
     color: var(--sl-color-text);
+  }
+  .compare-more {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.65rem;
+    margin: 1.15rem 0 0;
+    font-size: 0.92rem;
+    color: var(--sl-color-gray-3);
+  }
+  .compare-more a {
+    color: var(--sl-color-accent);
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .compare-more a:hover {
+    text-decoration: underline;
   }
 </style>
