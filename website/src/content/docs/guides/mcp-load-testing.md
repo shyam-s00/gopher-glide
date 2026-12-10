@@ -1,6 +1,6 @@
 ---
-title: "Open-Source MCP Server for API Load Testing"
-description: "Give Claude Code, Cursor, VS Code Copilot, and JetBrains AI a free, local, MIT-licensed MCP server for load testing APIs from .http files — bounded by hard safety caps on RPS, duration, and target hosts."
+title: "Open-Source MCP Server for Load Testing"
+description: "Free, local, MIT-licensed MCP server for load testing APIs from .http files in Claude Code, Cursor, VS Code Copilot, and JetBrains — with hard safety caps."
 ---
 
 Most MCP servers for load testing are thin wrappers around paid enterprise SaaS platforms — requiring cloud accounts, API keys, and hosted runners just to test a local endpoint.

@@ -16,7 +16,7 @@ export default defineConfig({
 		sitemap(),
 		starlight({
 			title: 'Gopher Glide',
-			description: 'Open-source HTTP traffic and regression simulator for any backend. Reuse your .http files, let the autopilot find your capacity ceiling, and drive it from your terminal, IDE, CI or an AI agent.',
+			description: 'Open-source HTTP load tester for any backend. Reuse .http files at 30k+ RPS with built-in ceiling autopilot, JSON diffs, IDE plugins, and MCP.',
 			logo: {
 				light: './public/assets/ggToolIcon.svg',
 				dark: './public/assets/ggToolIcon_dark.svg',
@@ -36,7 +36,27 @@ export default defineConfig({
 				},
 				{
 					tag: 'meta',
+					attrs: { property: 'og:image:type', content: 'image/png' },
+				},
+				{
+					tag: 'meta',
+					attrs: { property: 'og:image:width', content: '1200' },
+				},
+				{
+					tag: 'meta',
+					attrs: { property: 'og:image:height', content: '630' },
+				},
+				{
+					tag: 'meta',
+					attrs: { property: 'og:image:alt', content: 'Gopher Glide (gg) — Load-test existing .http files at 30,000+ RPS with built-in Autopilot, IDE plugins, and MCP.' },
+				},
+				{
+					tag: 'meta',
 					attrs: { name: 'twitter:image', content: 'https://gopherglide.dev/assets/og-image.png' },
+				},
+				{
+					tag: 'meta',
+					attrs: { name: 'twitter:image:alt', content: 'Gopher Glide (gg) — Load-test existing .http files at 30,000+ RPS with built-in Autopilot, IDE plugins, and MCP.' },
 				},
 				{
 					tag: 'meta',

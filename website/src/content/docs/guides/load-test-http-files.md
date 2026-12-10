@@ -1,6 +1,6 @@
 ---
-title: "How to Load Test .http Files (VS Code & JetBrains)"
-description: "Run high-throughput load tests, capacity ceiling discovery, and regression checks directly from your existing VS Code REST Client and JetBrains HTTP Client .http files — with zero JavaScript or Python rewriting."
+title: "How to Load Test .http Files"
+description: "Load-test existing VS Code REST Client and JetBrains .http files at 30k+ RPS with zero scripting, ceiling-finding autopilot, IDE plugins, and CI diffs."
 ---
 
 Most backend teams already keep `.http` or `.rest` files in their repositories for manual testing in **VS Code REST Client** or **JetBrains HTTP Client** (IntelliJ IDEA, GoLand, PyCharm, WebStorm, Rider).

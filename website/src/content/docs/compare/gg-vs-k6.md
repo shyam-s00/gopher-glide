@@ -1,6 +1,6 @@
 ---
 title: "Gopher Glide (gg) vs. Grafana k6"
-description: "An honest, benchmarked comparison of Gopher Glide (gg) and Grafana k6: .http files vs JavaScript scripts, RAM and CPU overhead, saturation goodput, built-in autopilot, IDE plugins, MCP support, and when to choose each."
+description: "Benchmarked comparison of Gopher Glide (gg) vs. k6: .http files vs. JS, RAM and CPU overhead, saturation goodput, autopilot, MCP, and when to pick each."
 ---
 
 Both **Gopher Glide (`gg`)** and **Grafana k6** are Go-based load-testing tools built for developers and CI pipelines. They solve overlapping problems, but they make very different architectural trade-offs.
