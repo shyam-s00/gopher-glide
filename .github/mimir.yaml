@@ -1,0 +1,9 @@
+# Enable automatic Mimir reviews on PR open/push by the repo owner.
+# Omit or set false to trigger reviews manually via `/mimir review`.
+auto_review: true
+
+# Minimum severity to report: LOW | MEDIUM | HIGH | CRITICAL
+severity_threshold: MEDIUM
+
+# Maximum findings per review (capped at 50)
+# max_findings: 20
